@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HIIT 30">
+<link rel="manifest" href="manifest.json">
+<title>HIIT 30｜橘色訓練挑戰</title>
+<style>
+:root{color-scheme:dark;--o:#ff922e;--p:#ffc078;--bg:#171717;--panel:#252525;--line:#494039;--muted:#ded6ce}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px system-ui,-apple-system,sans-serif;padding:calc(16px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));max-width:650px;margin-inline:auto}
+h1{font-size:30px;margin:0}.muted{color:var(--muted)}.orange{color:var(--p)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:13px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.bar{height:8px;background:#51463d;border-radius:20px;overflow:hidden}.bar>div{height:100%;background:var(--o);width:0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}.day{aspect-ratio:1;border:1px solid #51463d;border-radius:9px;background:#302b26;color:white;font-weight:700}.day.done{background:#bd671c}.day.rest{background:#73502f}.day.current{outline:2px solid var(--p)}
+button,input,select,textarea{font:inherit}button{border:0;border-radius:10px;padding:11px 13px;background:#494039;color:white;font-weight:700}button.primary{background:#d97706;color:#fff}.btnrow{display:flex;gap:8px;margin-top:10px}.btnrow>*{flex:1}
+input,select,textarea{background:#171717;color:white;border:1px solid #766354;border-radius:9px;padding:10px;min-width:0}input[type=date]{width:155px}input[type=checkbox]{width:22px;height:22px;accent-color:var(--o)}
+.field{width:100%;margin:5px 0}.exercise{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise label{display:flex;align-items:center;gap:10px}.small{font-size:12px}.statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:#38312b;border-radius:11px;padding:12px}.stat strong{display:block;color:var(--p);font-size:22px;margin-top:5px}.timer{text-align:center;font-size:52px;font-weight:800;color:var(--p);padding:18px 0}.hint{font-size:12px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="muted small">PERSONAL FITNESS / 30 DAY CHALLENGE</div>
+<h1>HIIT 30 🧡</h1><p class="muted">每天前進一點，讓運動成為習慣。</p>
+<section class="panel">
+<div class="row muted"><span>挑戰進度</span><span>連續打卡</span></div>
+<div class="row" style="margin:8px 0"><strong id="progress" class="orange" style="font-size:30px">0 / 30 天</strong><strong id="streak" class="orange" style="font-size:24px">0 天</strong></div>
+<div class="bar"><div id="bar"></div></div><p id="encourage">每一次打卡，都是進步。</p>
+<div class="row small muted"><span id="range"></span><span id="completeDays"></span></div>
+<div id="calendar" class="days"></div><p class="hint">🟠 運動日　🟤 恢復日　○ 未完成</p>
+</section>
+<section class="panel">
+<div class="row"><strong style="font-size:19px">訓練紀錄</strong><input id="date" type="date"></div>
+<div class="row muted" style="margin:12px 0"><span>本日已勾選</span><strong id="count">0 項</strong></div>
+<div id="exerciseList"></div>
+<button id="finish" class="primary" style="width:100%;margin-top:14px">完成一組訓練＋累積成果</button>
+<p class="hint">勾選完成項目，再按上方按鈕，才會計入累積成果。</p>
+<div class="btnrow"><button id="rest">記錄恢復日</button><button id="clear">清除今日勾選</button></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<strong>＋ 新增訓練項目</strong>
+<input id="newName" class="field" placeholder="訓練名稱，例如：引體向上">
+<div class="row"><input id="newTarget" type="number" min="1" value="20" style="width:45%" placeholder="目標數量"><select id="newUnit" style="flex:1"><option>下</option><option>次</option><option>秒</option><option>分鐘</option><option>公尺</option><option>公里</option><option>組</option></select></div>
+<button id="add" class="primary" style="width:100%;margin-top:9px">＋ 新增至訓練清單</button>
+<strong style="display:block;margin-top:18px">身體感受／疲勞程度</strong>
+<textarea id="notes" class="field" rows="3" placeholder="例如：疲勞 5/10，無不適"></textarea>
+<button id="saveNote" style="width:100%">儲存備註</button><div id="noteStatus" class="hint"></div>
+</section>
+<section class="panel">
+<strong style="font-size:19px">棒式支撐計時器</strong><div id="timer" class="timer">02:00</div>
+<div class="btnrow"><button id="start" class="primary">開始</button><button id="pause">暫停</button><button id="reset">重置</button></div>
+<p class="hint">可分段完成，保持呼吸，不必勉強撐滿。</p>
+</section>
+<section class="panel">
+<strong style="font-size:19px">累積運動成果</strong><p id="history" class="muted">累計完成 0 組</p><div id="stats" class="statgrid"></div>
+</section>
+<p class="hint" style="text-align:center">HIIT 30 · KEEP MOVING 🧡<br>紀錄保存在此裝置的瀏覽器中。</p>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),KEY='hiit30_pwa_v1';
+const defaults=[['a','伏地挺身',20,'下'],['b','深蹲',30,'下'],['c','登山跑',40,'下'],['d','開合跳',50,'下'],['e','高抬腿',60,'下'],['f','棒式支撐',120,'秒']].map(([id,name,target,unit])=>({id,name,target,unit}));
+let data={start:'2026-11-28',items:defaults,records:{},totals:{},sessions:0};
+try{let v=JSON.parse(localStorage.getItem(KEY));if(v)data={...data,...v,items:v.items||defaults,records:v.records||{},totals:v.totals||{}}}catch(e){}
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=s=>{let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{let d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+let selected=iso(new Date()),seconds=120,timer=null;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const rec=d=>data.records[d]||(data.records[d]={checked:[],rest:false,note:'',sessions:0});
+const valid=d=>{let n=(parse(d)-parse(data.start))/86400000;return n>=0&&n<30};
+function render(){
+let active=Object.keys(data.records).filter(d=>{let r=data.records[d];return r.checked.length||r.rest||r.sessions>0});
+let streak=0,today=iso(new Date());
+for(let i=0;i<30;i++){let d=add(data.start,i);if(d>today)break;let r=data.records[d];if(r&&(r.checked.length||r.rest||r.sessions))streak++;else streak=0}
+$('progress').textContent=active.length+' / 30 天';$('streak').textContent=streak+' 天';$('bar').style.width=Math.min(100,active.length/30*100)+'%';
+$('encourage').textContent=active.length>=30?'挑戰完成！太棒了！':active.length?'保持節奏，你正在進步。':'今天就是最好的開始。';
+$('range').textContent=data.start+' ～ '+add(data.start,29);$('completeDays').textContent='完整訓練 '+Object.values(data.records).filter(r=>r.sessions>0).length+' 天';
+$('calendar').innerHTML='';for(let i=0;i<30;i++){let d=add(data.start,i),r=data.records[d],b=document.createElement('button');b.className='day'+(r&&(r.checked.length||r.sessions)?' done':'')+(r&&r.rest?' rest':'')+(d===selected?' current':'');b.textContent=(i+1)+(r&&r.sessions?' ✓':'');b.onclick=()=>{selected=d;render()};$('calendar').append(b)}
+$('date').value=selected;let r=rec(selected);$('count').textContent=r.checked.length+' 項';$('exerciseList').innerHTML='';
+data.items.forEach(it=>{let row=document.createElement('div');row.className='exercise';let label=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=r.checked.includes(it.id);cb.onchange=()=>{let rr=rec(selected);rr.checked=cb.checked?[...new Set([...rr.checked,it.id])]:rr.checked.filter(x=>x!==it.id);save();render()};let txt=document.createElement('span');txt.textContent=it.name+' · '+it.target+' '+it.unit;label.append(cb,txt);let right=document.createElement('span');right.className='muted small';right.textContent=(data.totals[it.id]||0)+' '+it.unit;let del=document.createElement('button');del.textContent='×';del.style.padding='4px 9px';del.onclick=()=>{if(confirm('刪除「'+it.name+'」及其累積統計？')){data.items=data.items.filter(x=>x.id!==it.id);delete data.totals[it.id];Object.values(data.records).forEach(x=>x.checked=x.checked.filter(id=>id!==it.id));save();render()}};let tools=document.createElement('div');tools.className='row';tools.append(right,del);row.append(label,tools);$('exerciseList').append(row)});
+$('notes').value=r.note||'';$('stats').innerHTML='';
+data.items.forEach(it=>{let card=document.createElement('div');card.className='stat';let n=document.createElement('div');n.className='muted small';n.textContent=it.name;let v=document.createElement('strong');v.textContent=(data.totals[it.id]||0)+' '+it.unit;card.append(n,v);$('stats').append(card)});
+$('history').textContent='累計完成 '+data.sessions+' 組訓練 · 累積項目 '+Object.values(data.totals).reduce((a,b)=>a+b,0)+' 單位';
+}
+$('date').onchange=e=>{selected=e.target.value;render()};
+$('add').onclick=()=>{let name=$('newName').value.trim(),target=Number($('newTarget').value),unit=$('newUnit').value;if(!name)return alert('請輸入訓練名稱');if(!Number.isFinite(target)||target<1)return alert('目標必須大於零');if(data.items.some(x=>x.name===name))return alert('項目已存在');data.items.push({id:'x'+Date.now(),name,target,unit});$('newName').value='';save();render()};
+$('finish').onclick=()=>{if(!valid(selected))return alert('日期不在30天挑戰範圍內');let r=rec(selected);if(!r.checked.length)return alert('請先勾選已完成的訓練項目');data.items.filter(x=>r.checked.includes(x.id)).forEach(it=>data.totals[it.id]=(data.totals[it.id]||0)+it.target);data.sessions++;r.sessions=(r.sessions||0)+1;r.checked=[];save();render();alert('本組訓練已完成！成果已累積 🧡')};
+$('rest').onclick=()=>{if(!valid(selected))return alert('日期不在挑戰範圍');rec(selected).rest=true;save();render()};
+$('clear').onclick=()=>{rec(selected).checked=[];save();render()};
+$('saveNote').onclick=()=>{rec(selected).note=$('notes').value;save();$('noteStatus').textContent='備註已儲存 🧡'};
+function display(){$('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+$('start').onclick=()=>{if(timer||seconds<=0)return;timer=setInterval(()=>{seconds--;display();if(seconds<=0){clearInterval(timer);timer=null;alert('棒式計時完成！')}},1000)};
+$('pause').onclick=()=>{clearInterval(timer);timer=null};$('reset').onclick=()=>{clearInterval(timer);timer=null;seconds=120;display()};
+render();display();
+if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body></html>
