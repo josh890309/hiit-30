@@ -1,0 +1,9 @@
+{
+  "name": "HIIT 30｜橘色訓練挑戰",
+  "short_name": "HIIT 30",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#171717",
+  "theme_color": "#171717",
+  "description": "30天運動挑戰、訓練紀錄與累積成果"
+}
