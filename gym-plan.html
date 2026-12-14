@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>健身房增肌減脂｜HIIT 30</title>
+<style>
+:root{color-scheme:dark;--o:#ff922e;--p:#ffc078;--bg:#171717;--panel:#252525;--line:#494039;--muted:#ded6ce}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px system-ui,-apple-system,sans-serif;padding:calc(16px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));max-width:650px;margin-inline:auto}
+h1{font-size:28px;margin:5px 0}.muted,.hint{color:var(--muted)}.small{font-size:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:13px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:#38312b;border-radius:11px;padding:12px}.stat strong{display:block;color:var(--p);font-size:22px;margin-top:4px}
+button,input,select{font:inherit}button{border:0;border-radius:10px;padding:11px 13px;background:#494039;color:white;font-weight:700}button.primary{background:#d97706;color:white}button:disabled{opacity:.45}
+input{background:#171717;color:white;border:1px solid #766354;border-radius:8px;padding:8px;min-width:0;width:75px}input[type=checkbox]{width:21px;height:21px;accent-color:var(--o)}.tabs{display:flex;gap:8px}.tabs button{flex:1}.tabs button.active{background:#d97706}.exercise{padding:13px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.exercise-name{font-weight:700}.hint{font-size:12px;line-height:1.6}.setrow{display:grid;grid-template-columns:32px 1fr 1fr 1fr;gap:7px;align-items:center;margin-top:9px;font-size:13px}.setrow input{width:100%}.bar{height:8px;background:#51463d;border-radius:20px;overflow:hidden}.bar>div{height:100%;background:var(--o);width:0}a{color:var(--p);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="row small muted"><a href="./">← 返回 HIIT 30</a><span>PERSONAL FITNESS</span></div>
+<h1>健身房增肌減脂 🧡</h1>
+<p class="muted">8 週體態重組計畫｜每週三次｜每次 45～60 分鐘</p>
+<section class="panel">
+<strong>你的起始目標</strong>
+<div class="grid" style="margin-top:12px">
+<div class="stat"><span class="small muted">每日熱量</span><strong>2,500 kcal</strong></div>
+<div class="stat"><span class="small muted">每日蛋白質</span><strong>180 g</strong></div>
+<div class="stat"><span class="small muted">身高／體重</span><strong>186／97</strong></div>
+<div class="stat"><span class="small muted">訓練頻率</span><strong>每週 3 天</strong></div>
+</div>
+<p class="hint">熱量是初始估算值，請依 2～3 週的平均體重、腰圍與訓練表現調整。蛋白質目標約 180g／天。</p>
+</section>
+<section class="panel">
+<div class="row"><strong>8 週訓練進度</strong><strong id="progressText" class="muted">0 / 24 次</strong></div>
+<div class="bar" style="margin:10px 0"><div id="progressBar"></div></div>
+<div class="grid">
+<div class="stat"><span class="small muted">已完成訓練</span><strong id="doneCount">0 次</strong></div>
+<div class="stat"><span class="small muted">目前週次</span><strong id="weekNow">第 1 週</strong></div>
+</div>
+<p class="hint">每週一、三、五訓練。A、B 課表每週交替：第 1 週 A／B／A；第 2 週 B／A／B，依此類推。</p>
+</section>
+<section class="panel">
+<strong>選擇訓練日</strong>
+<div class="tabs" style="margin:12px 0">
+<button id="dayMon" class="active">星期一</button><button id="dayWed">星期三</button><button id="dayFri">星期五</button>
+</div>
+<div class="row"><strong id="workoutTitle">A 課表｜全身</strong><span id="weekLabel" class="small muted">第 1 週</span></div>
+<p id="workoutDesc" class="hint">胸、背、腿、肩與核心。先暖身 5～8 分鐘。</p>
+<div id="exerciseList"></div>
+<div class="row" style="margin-top:14px"><span class="muted small" id="sessionCount">本次完成 0 / 5 項</span><button class="primary" id="saveSession">儲存本次訓練</button></div>
+<p class="hint">輸入每組實際完成重量（公斤）與次數，勾選完成後儲存。初期以動作標準為優先，保留約 2～3 下餘力。</p>
+</section>
+<section class="panel">
+<strong>每週安排</strong>
+<div class="exercise"><div class="row"><span>星期一</span><strong>A／B 輪替</strong></div><span class="small muted">重量訓練</span></div>
+<div class="exercise"><div class="row"><span>星期二</span><strong>輕度有氧</strong></div><span class="small muted">快走或飛輪 20～30 分鐘（睡眠充足時）</span></div>
+<div class="exercise"><div class="row"><span>星期三</span><strong>B／A 輪替</strong></div><span class="small muted">重量訓練</span></div>
+<div class="exercise"><div class="row"><span>星期四</span><strong>休息／散步</strong></div></div>
+<div class="exercise"><div class="row"><span>星期五</span><strong>A／B 輪替</strong></div><span class="small muted">重量訓練</span></div>
+<div class="exercise"><div class="row"><span>星期六</span><strong>輕度有氧或休息</strong></div><span class="small muted">20～30 分鐘，依恢復狀況</span></div>
+<div class="exercise"><div class="row"><span>星期日</span><strong>休息</strong></div></div>
+</section>
+<section class="panel">
+<strong>重要提醒</strong>
+<p class="hint">你目前常在凌晨 1～2 點才睡。不要為了早起健身犧牲睡眠；成年人通常需要 7～9 小時睡眠。若前一晚照顧孩子而睡眠不足、明顯疲勞或頭暈，當天改休息或輕度活動。訓練前暖身，疼痛時停止動作。</p>
+</section>
+<p class="hint" style="text-align:center">HIIT 30 · KEEP MOVING 🧡<br>訓練紀錄保存在此裝置的瀏覽器中。</p>
+<script>
+(()=>{
+const KEY='hiit30_gym_plan_v1';
+const A=[
+{name:'腿推機／深蹲',sets:3,reps:'8–12',tip:'大腿、臀部'},
+{name:'槓鈴臥推',sets:3,reps:'8–12',tip:'胸肌、三頭肌'},
+{name:'滑輪下拉',sets:3,reps:'10–12',tip:'背闊肌'},
+{name:'羅馬尼亞硬舉',sets:2,reps:'10–12',tip:'臀部、腿後側'},
+{name:'啞鈴側平舉',sets:2,reps:'12–15',tip:'肩膀'}
+];
+const B=[
+{name:'腿推機',sets:3,reps:'10–12',tip:'大腿、臀部'},
+{name:'上斜啞鈴臥推',sets:3,reps:'10–12',tip:'上胸、三頭肌'},
+{name:'坐姿划船',sets:3,reps:'10–12',tip:'背部'},
+{name:'啞鈴肩推',sets:2,reps:'10–12',tip:'肩膀'},
+{name:'腿後勾機',sets:2,reps:'12–15',tip:'腿後側'},
+{name:'滑輪捲腹',sets:2,reps:'12–15',tip:'核心'}
+];
+let state={logs:{},draft:{}};
+try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+let day=0,week=1;
+const $=id=>document.getElementById(id);
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+const dayNames=['一','三','五'];
+function plan(){return ((week%2===1&&day!==1)||(week%2===0&&day===1))?A:B}
+function key(){return week+'-'+day}
+function render(){
+const list=plan(),saved=state.logs[key()]||{done:[],sets:{}};
+$('workoutTitle').textContent=(list===A?'A':'B')+' 課表｜全身';
+$('weekLabel').textContent='第 '+week+' 週';
+$('workoutDesc').textContent=list===A?'胸、背、腿、肩。先暖身 5～8 分鐘。':'腿、胸、背、肩與核心。先暖身 5～8 分鐘。';
+dayNames.forEach((d,i)=>$('day'+['Mon','Wed','Fri'][i]).classList.toggle('active',day===i));
+$('exerciseList').innerHTML='';
+list.forEach((ex,i)=>{
+const wrap=document.createElement('div');wrap.className='exercise';
+const head=document.createElement('div');head.className='exercise-head';
+const name=document.createElement('span');name.className='exercise-name';name.textContent=(i+1)+'. '+ex.name;
+const meta=document.createElement('span');meta.className='small muted';meta.textContent=ex.sets+' 組 × '+ex.reps+' 下';
+head.append(name,meta);wrap.append(head);
+const tip=document.createElement('div');tip.className='small muted';tip.textContent=ex.tip;wrap.append(tip);
+for(let s=0;s<ex.sets;s++){
+const row=document.createElement('div');row.className='setrow';
+const label=document.createElement('span');label.textContent='第 '+(s+1)+' 組';
+const w=document.createElement('input');w.type='number';w.min='0';w.step='0.5';w.placeholder='重量 kg';
+const r=document.createElement('input');r.type='number';r.min='0';r.placeholder='次數';
+const check=document.createElement('label');check.style.display='flex';check.style.alignItems='center';check.style.gap='4px';
+const cb=document.createElement('input');cb.type='checkbox';cb.checked=(saved.sets[i+'-'+s]||{}).done||false;
+const ct=document.createElement('span');ct.textContent='完成';check.append(cb,ct);
+const draft=state.draft[key()]||{};const val=draft[i+'-'+s]||saved.sets[i+'-'+s]||{};
+w.value=val.weight||'';r.value=val.reps||'';
+const update=()=>{state.draft[key()] ||= {};state.draft[key()][i+'-'+s]={weight:w.value,reps:r.value,done:cb.checked};save();updateCount()};
+w.oninput=update;r.oninput=update;cb.onchange=update;
+row.append(label,w,r,check);wrap.append(row);
+}
+$('exerciseList').append(wrap);
+});
+updateCount();
+const completed=Object.keys(state.logs).length;
+$('doneCount').textContent=completed+' 次';
+$('progressText').textContent=completed+' / 24 次';
+$('progressBar').style.width=Math.min(100,completed/24*100)+'%';
+$('weekNow').textContent='第 '+Math.min(8,Math.floor(completed/3)+1)+' 週';
+}
+function updateCount(){
+const saved=state.logs[key()]||{sets:{}},draft=state.draft[key()]||{};
+let total=0,done=0;Object.values(draft).forEach(x=>{total++;if(x.done)done++});
+$('sessionCount').textContent='本次已勾選 '+done+' 組';
+}
+['Mon','Wed','Fri'].forEach((d,i)=>$('day'+d).onclick=()=>{day=i;render()});
+$('saveSession').onclick=()=>{
+const list=plan(),draft=state.draft[key()]||{},sets={};let checked=0;
+list.forEach((ex,i)=>{for(let s=0;s<ex.sets;s++){const v=draft[i+'-'+s]||{};sets[i+'-'+s]={weight:v.weight||'',reps:v.reps||'',done:!!v.done};if(v.done)checked++}});
+if(!checked){alert('請先勾選至少一組已完成的訓練');return}
+state.logs[key()]={done:[...new Set(Object.entries(sets).filter(x=>x[1].done).map(x=>x[0].split('-')[0]))],sets};
+save();render();alert('訓練紀錄已儲存 🧡');
+};
+render();
+})();
+</script>
+</body>
+</html>
