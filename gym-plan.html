@@ -38,7 +38,7 @@ input{background:#171717;color:white;border:1px solid #766354;border-radius:8px;
 <p class="hint">每週一、三、五訓練。A、B 課表每週交替：第 1 週 A／B／A；第 2 週 B／A／B，依此類推。</p>
 </section>
 <section class="panel">
-<strong>選擇訓練日</strong>
+<div class="row"><strong>選擇訓練週次</strong><select id="weekSelect" aria-label="選擇週次"></select></div>
 <div class="tabs" style="margin:12px 0">
 <button id="dayMon" class="active">星期一</button><button id="dayWed">星期三</button><button id="dayFri">星期五</button>
 </div>
@@ -85,6 +85,8 @@ let state={logs:{},draft:{}};
 try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 let day=0,week=1;
 const $=id=>document.getElementById(id);
+for(let i=1;i<=8;i++){const opt=document.createElement('option');opt.value=String(i);opt.textContent='第 '+i+' 週';$('weekSelect').append(opt)}
+$('weekSelect').onchange=e=>{week=Number(e.target.value);render()};
 const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
 const dayNames=['一','三','五'];
 function plan(){return ((week%2===1&&day!==1)||(week%2===0&&day===1))?A:B}
